@@ -1,0 +1,22 @@
+<%@ page pageEncoding="UTF-8" %>
+<%
+    String appCtx = request.getContextPath();
+    String ctxSchoolName = String.valueOf(application.getAttribute("schoolName"));
+    String ctxClassName = String.valueOf(application.getAttribute("className"));
+    String ctxTermName = String.valueOf(application.getAttribute("termName"));
+    String ctxExamName = String.valueOf(application.getAttribute("examName"));
+%>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4c6fff">
+    <meta name="description" content="GradeFlow 班级成绩管理系统 · 教师录入、学生查询、平均分与及格率分析">
+    <title><%= Web.esc(pageTitle) %> · GradeFlow</title>
+    <link rel="icon" type="image/svg+xml" href="<%= appCtx %>/favicon.svg">
+    <link rel="stylesheet" href="<%= appCtx %>/assets/css/app.css">
+</head>
+<body class="app-body">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<div class="app-shell">

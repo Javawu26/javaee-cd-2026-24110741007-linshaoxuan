@@ -1,0 +1,72 @@
+<%@ page pageEncoding="UTF-8" %>
+<aside class="sidebar" id="app-sidebar" aria-label="主导航">
+    <div class="sidebar-head">
+        <a class="brand" href="<%= appCtx %>/dashboard">
+            <span class="brand-mark">GF</span>
+            <span class="brand-copy">
+                <strong>GradeFlow</strong>
+                <small>班级成绩中心</small>
+            </span>
+        </a>
+        <button class="sidebar-close icon-btn" type="button" data-sidebar-close aria-label="关闭导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+
+    <nav class="nav-list">
+        <p class="nav-label">教学空间</p>
+        <a class="nav-item <%= "dashboard".equals(activeNav) ? "is-active" : "" %>" href="<%= appCtx %>/dashboard">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg></span>
+            <span>工作台</span>
+        </a>
+        <% if (currentUser.isTeacher()) { %>
+        <a class="nav-item <%= "scores".equals(activeNav) ? "is-active" : "" %>" href="<%= appCtx %>/scores">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 8h7M8 12h4M8 16h3"/></svg></span>
+            <span>成绩录入</span>
+        </a>
+        <a class="nav-item <%= "students".equals(activeNav) ? "is-active" : "" %>" href="<%= appCtx %>/students">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20"/><circle cx="9.5" cy="7" r="3.2"/><path d="M21 20v-1.6a3.3 3.3 0 0 0-2.5-3.2M16.2 4.1a3.2 3.2 0 0 1 0 6.2"/></svg></span>
+            <span>学生管理</span>
+        </a>
+        <a class="nav-item <%= "analysis".equals(activeNav) ? "is-active" : "" %>" href="<%= appCtx %>/analysis">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <span>班级分析</span>
+        </a>
+        <% } else { %>
+        <a class="nav-item <%= "my-scores".equals(activeNav) ? "is-active" : "" %>" href="<%= appCtx %>/my-scores">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M8 8h7M8 12h5M8 16h6"/></svg></span>
+            <span>我的成绩</span>
+        </a>
+        <% } %>
+        <p class="nav-label nav-label--space">账号</p>
+        <a class="nav-item <%= "profile".equals(activeNav) ? "is-active" : "" %>" href="<%= appCtx %>/profile">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+            <span>个人中心</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-class">
+        <span class="sidebar-class-label"><span class="live-dot"></span> 当前班级</span>
+        <strong><%= Web.esc(ctxClassName) %></strong>
+        <span class="sidebar-class-term"><%= Web.esc(ctxTermName) %></span>
+        <div class="sidebar-class-meta">
+            <span>6 个科目</span>
+            <span class="meta-separator">·</span>
+            <span><%= Web.esc(ctxExamName) %></span>
+        </div>
+    </div>
+
+    <div class="sidebar-footer">
+        <a class="sidebar-user" href="<%= appCtx %>/profile">
+            <span class="avatar <%= Web.avatarTone(currentUser.getUsername().hashCode()) %>"><%= Web.esc(Web.initials(currentUser.getDisplayName())) %></span>
+            <span class="sidebar-user-copy">
+                <strong><%= Web.esc(currentUser.getDisplayName()) %></strong>
+                <small><%= Web.esc(currentUser.getRoleLabel()) %>账号</small>
+            </span>
+        </a>
+        <a class="icon-btn icon-btn--quiet" href="<%= appCtx %>/logout" aria-label="退出登录" title="退出登录">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+        </a>
+    </div>
+</aside>
+<button class="sidebar-scrim" type="button" data-sidebar-close aria-label="关闭导航" tabindex="-1"></button>

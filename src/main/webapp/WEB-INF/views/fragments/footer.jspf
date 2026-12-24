@@ -1,0 +1,10 @@
+<%@ page pageEncoding="UTF-8" %>
+        <footer class="page-footer">
+            <span>GradeFlow · 让每一次进步都有迹可循</span>
+        </footer>
+    </main>
+</div>
+</div>
+<script src="<%= appCtx %>/assets/js/app.js"></script>
+</body>
+</html>

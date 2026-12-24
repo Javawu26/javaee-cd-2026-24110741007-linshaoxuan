@@ -1,0 +1,31 @@
+<%@ page pageEncoding="UTF-8" %>
+<%
+    Web.Flash pageFlash = Web.pullFlash(session);
+    if (pageFlash != null) {
+        String flashTone = "info";
+        String flashTitle = "提示";
+        if ("success".equals(pageFlash.type())) {
+            flashTone = "success";
+            flashTitle = "操作成功";
+        } else if ("error".equals(pageFlash.type())) {
+            flashTone = "error";
+            flashTitle = "请注意";
+        }
+%>
+<div class="flash flash--<%= flashTone %>" role="status" data-flash>
+    <span class="flash-icon" aria-hidden="true">
+        <% if ("success".equals(flashTone)) { %>
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4L19 7"/></svg>
+        <% } else if ("error".equals(flashTone)) { %>
+        <svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.1"/><circle cx="12" cy="12" r="9"/></svg>
+        <% } else { %>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>
+        <% } %>
+    </span>
+    <div class="flash-copy">
+        <strong><%= flashTitle %></strong>
+        <p><%= Web.esc(pageFlash.message()) %></p>
+    </div>
+    <button class="flash-close" type="button" data-flash-close aria-label="关闭提示">×</button>
+</div>
+<% } %>
