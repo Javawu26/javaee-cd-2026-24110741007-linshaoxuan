@@ -73,11 +73,11 @@ set CATALINA_HOME=D:\apache-tomcat-9.0.122
 本项目使用独立数据库 `gradeflow_class_db` 和独立账号 `gradeflow_class_app`。应用账号只拥有这个库的 `SELECT`、`INSERT`、`UPDATE`、`DELETE` 权限，不使用 root 运行应用。
 
 1. 确认 MySQL 服务已经启动。
-2. 打开 `cmd`，进入项目的 `database` 目录。
+2. 打开 `cmd`，进入项目的 `db` 目录。
 3. 用管理员账号执行初始化脚本：
 
 ```bat
-cd /d "D:\AI\DeepSeek Harness\dsh-workspace\GradeFlow\database"
+cd /d "D:\AI\DeepSeek Harness\dsh-workspace\GradeFlow\db"
 mysql --default-character-set=utf8mb4 -u root -p < gradeflow_class_init.sql
 ```
 
@@ -182,16 +182,19 @@ http://localhost:8080/gradeflow/health
 
 ```text
 GradeFlow/
-├── database/
+├── db/
 │   └── gradeflow_class_init.sql        建库、建表、演示数据、应用账号和授权
 ├── docs/
-│   ├── 01-需求规格说明书.docx
-│   ├── 02-架构设计说明书.docx
-│   ├── 03-数据库设计说明书.docx
-│   ├── 04-接口清单.docx
-│   ├── 05-测试用例集.docx
-│   ├── 06-测试报告.docx
-│   └── 07-缺陷登记与回归记录.docx
+│   ├── 需求/
+│   │   └── 需求规格说明书.docx
+│   ├── 设计/
+│   │   ├── 架构设计说明书.docx
+│   │   ├── 数据库设计说明书.docx
+│   │   └── 接口清单.docx
+│   └── 测试/
+│       ├── 测试用例集.docx
+│       ├── 测试报告.docx
+│       └── 缺陷登记与回归记录.docx
 ├── src/main/java/com/gradeflow/
 │   ├── model/                          学生、科目、账号、统计等数据模型
 │   ├── store/
@@ -206,28 +209,29 @@ GradeFlow/
 │   ├── assets/js/app.js                成绩表互动、确认弹窗等脚本
 │   ├── index.jsp                       跳转到登录页
 │   └── favicon.svg
+├── AI_LOG.md                           AI 协作记录
 ├── pom.xml                             Maven 构建配置
 ├── .gitignore
 └── README.md
 ```
 
-`docs` 下的文档是本项目的配套交付材料。源码不依赖文档即可构建；文档中的数据以 `gradeflow_class_init.sql` 和实际运行结果为准。
+`docs` 目录下按需求、设计、测试分组的 7 份 Word 文档是本项目的配套交付材料。源码不依赖文档即可构建；文档中的数据以 `db/gradeflow_class_init.sql` 和实际运行结果为准。
 
 ## 配套文档
 
-- [需求规格说明书](docs/01-需求规格说明书.docx)：角色、用例、功能和非功能需求、验收标准。
-- [架构设计说明书](docs/02-架构设计说明书.docx)：分层、模块、部署和架构决策记录。
-- [数据库设计说明书](docs/03-数据库设计说明书.docx)：ER 图、表结构、约束、初始化和备份。
-- [接口清单](docs/04-接口清单.docx)：页面接口、参数、响应和错误处理。
-- [测试用例集](docs/05-测试用例集.docx)：测试数据、覆盖范围和具体用例。
-- [测试报告](docs/06-测试报告.docx)：测试环境、执行结果和缺陷情况。
-- [缺陷登记与回归记录](docs/07-缺陷登记与回归记录.docx)：缺陷详情、修复和回归结果。
+- [需求规格说明书](docs/需求/需求规格说明书.docx)：角色、用例、功能和非功能需求、验收标准。
+- [架构设计说明书](docs/设计/架构设计说明书.docx)：分层、模块、部署和架构决策记录。
+- [数据库设计说明书](docs/设计/数据库设计说明书.docx)：ER 图、表结构、约束、初始化和备份。
+- [接口清单](docs/设计/接口清单.docx)：页面接口、参数、响应和错误处理。
+- [测试用例集](docs/测试/测试用例集.docx)：测试数据、覆盖范围和具体用例。
+- [测试报告](docs/测试/测试报告.docx)：测试环境、执行结果和缺陷情况。
+- [缺陷登记与回归记录](docs/测试/缺陷登记与回归记录.docx)：缺陷详情、修复和回归结果。
 
 ## 常见问题
 
 **启动时报数据库连接失败。** 先确认 MySQL 服务已经启动，再检查 `gradeflow_class_app` 的密码是否和 `Database.java` 或环境变量中的值一致。可以在 Tomcat 日志中搜索 `数据库操作失败` 或 `数据库尚未初始化`。
 
-**页面显示 500，提示表不存在。** 多半是只创建了空库，或者导入脚本时中途失败。重新执行 `database/gradeflow_class_init.sql`，再用 `SHOW TABLES` 查看 `gf_` 开头的表。
+**页面显示 500，提示表不存在。** 多半是只创建了空库，或者导入脚本时中途失败。重新执行 `db/gradeflow_class_init.sql`，再用 `SHOW TABLES` 查看 `gf_` 开头的表。
 
 **Tomcat 启动时报 `javax.servlet` 找不到。** 检查使用的是不是 Tomcat 9。Tomcat 10 使用的是 `jakarta.servlet`，本项目不能直接运行在 Tomcat 10 上。
 
@@ -235,7 +239,7 @@ GradeFlow/
 
 **中文显示异常。** 数据库、表和连接都使用 `utf8mb4` / UTF-8，导入脚本时要加 `--default-character-set=utf8mb4`。页面提交乱码时，检查 JSP 和 `web.xml` 的编码设置是否被改动。
 
-**登录页演示按钮的账号和数据库不一致。** 登录页使用的快捷账号来自 `login.jsp`，种子数据在 `gradeflow_class_init.sql`。修改演示学号时两处要同步，否则按钮可以填入但登录会失败。
+**登录页演示按钮的账号和数据库不一致。** 登录页使用的快捷账号来自 `login.jsp`，种子数据在 `db/gradeflow_class_init.sql`。修改演示学号时两处要同步，否则按钮可以填入但登录会失败。
 
 **导出 CSV 打开是乱码。** 导出文件带 UTF-8 BOM。如果仍乱码，检查浏览器有没有把下载内容识别为 HTML，或者确认没有改动 `ExportServlet` 中的字符集设置。
 
@@ -249,4 +253,4 @@ GradeFlow/
 
 代码是否能够编译、页面是否可以访问、成绩统计是否正确，均以本机实际构建和测试结果为准。项目中的学生姓名、学校、班级和成绩都是虚构的演示数据；AI 没有处理任何真实学生的个人信息或成绩。测试报告只记录实际执行过的检查，未执行的浏览器兼容性、并发和安全渗透测试在报告中作为限制说明，不写成通过。
 
-使用 AI 生成的内容经过项目维护者复核后再提交。若需要替换成本人所在班级的数据，请同步修改数据库脚本、README 中的演示账号以及相关文档，避免页面提示和实际数据不一致。
+使用 AI 生成的内容经过项目维护者复核后再提交，具体协作过程见 [AI_LOG.md](AI_LOG.md)。若需要替换成本人所在班级的数据，请同步修改数据库脚本、README 中的演示账号以及相关文档，避免页面提示和实际数据不一致。

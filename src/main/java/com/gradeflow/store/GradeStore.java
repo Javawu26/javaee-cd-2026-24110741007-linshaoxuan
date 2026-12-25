@@ -116,7 +116,7 @@ public final class GradeStore {
              ResultSet rs = statement.executeQuery()) {
             if (!rs.next()) {
                 throw new IllegalStateException(
-                        "数据库尚未初始化：未找到当前班级或考试，请先执行 database/gradeflow_class_init.sql");
+                        "数据库尚未初始化：未找到当前班级或考试，请先执行 db/gradeflow_class_init.sql");
             }
             classId = rs.getInt("class_id");
             schoolName = rs.getString("school_name");
@@ -145,7 +145,7 @@ public final class GradeStore {
             }
         }
         if (subjects.isEmpty()) {
-            throw new IllegalStateException("数据库缺少科目数据，请先执行 database/gradeflow_class_init.sql");
+            throw new IllegalStateException("数据库缺少科目数据，请先执行 db/gradeflow_class_init.sql");
         }
     }
 

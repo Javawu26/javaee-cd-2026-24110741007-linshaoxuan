@@ -1,0 +1,16 @@
+# IntelliJ IDEA
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/tasks.xml
+
+# Build output
+out/
+target/
+*.war
+*.class
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
